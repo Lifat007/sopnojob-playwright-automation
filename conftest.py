@@ -5,7 +5,7 @@ import pytest
 from playwright.sync_api import Page, expect
 
 from utils.config import DEFAULT_TIMEOUT_MS
-from utils.safety import block_real_submissions
+from utils.safety import block_real_writes
 
 expect.set_options(timeout=DEFAULT_TIMEOUT_MS)
 
@@ -21,7 +21,7 @@ def _safe_page(request):
     if "page" in request.fixturenames:
         page: Page = request.getfixturevalue("page")
         page.set_default_timeout(DEFAULT_TIMEOUT_MS)
-        block_real_submissions(page.context)
+        block_real_writes(page.context)
 
 
 def pytest_configure(config):
