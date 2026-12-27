@@ -15,6 +15,9 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      SOPNOJOB_USER: ${{ secrets.SOPNOJOB_USER }}
+      SOPNOJOB_PASSWORD: ${{ secrets.SOPNOJOB_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,3 +36,7 @@ jobs:
           path: |
             reports/
             test-results/
+      # Runs after the upload, so nothing from a real account is published.
+      - name: Run live account tests
+        if: env.SOPNOJOB_USER != ''
+        run: pytest -m live --tracing=off --screenshot=off
