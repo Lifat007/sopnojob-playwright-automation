@@ -35,6 +35,7 @@ FREE_SUBJECT = {
     "is_free": True,
     "total_chapters": 1,
     "total_mcq": 12,
+    "total_videos": 1,
 }
 PREMIUM_SUBJECT = {**FREE_SUBJECT, "id": 2, "name": "Premium subject", "is_free": False}
 
@@ -44,6 +45,7 @@ CHAPTER = {
     "title": "Chapter one",
     "is_free": True,
     "mcq_count": 12,
+    "total_videos": 1,
     "content": "<p>Chapter summary</p>",
     "written_content": "",
     "content_image_url": None,
@@ -128,3 +130,9 @@ SEARCH_RESULT = {
     "videos": [],
 }
 EMPTY_SEARCH = {"query": "none", "subjects": [], "chapters": [], "questions": [], "videos": []}
+
+VIDEO = {"id": 31, "title": "Video one", "youtube_id": "abcdefghijk", "thumbnail_url": ""}
+
+EXAM_CATEGORY = {"id": 5, "name": "Exam category", "emoji": "📘", "total_batches": 1}
+EXAM_BATCH = {"id": 6, "name": "Batch one", "total_subjects": 1, "total_mcq": 2}
+EXAM_SUBJECT = {"id": 7, "name": "Exam subject", "mcq_count": 2}

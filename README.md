@@ -4,7 +4,7 @@
 
 UI and HTTP tests for [sopnojob.com](https://sopnojob.com/), written in **Python** with **Playwright** and **pytest**.
 
-83 test cases, 9 of which document an open defect. See the [test plan](docs/TEST_PLAN.md) and the [bug report](docs/BUG_REPORT.md).
+93 test cases, 12 of which document an open defect. See the [test plan](docs/TEST_PLAN.md) and the [bug report](docs/BUG_REPORT.md).
 
 ## What is tested
 
@@ -15,7 +15,8 @@ UI and HTTP tests for [sopnojob.com](https://sopnojob.com/), written in **Python
 - Logged-in user: home, menus, notifications, free and premium access, logout
 - MCQ practice: grading, paging, resuming
 - Model test: settings, submit, time limit, result
-- Profile, exam reminder and search
+- Profile, photo upload, exam reminder and search
+- Videos and Job Solution
 - Accessibility: form labels and zoom
 
 ## Design

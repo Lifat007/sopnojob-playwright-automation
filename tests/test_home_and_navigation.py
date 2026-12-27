@@ -115,3 +115,13 @@ def test_logout_ends_the_session(profile, app, backend):
 def test_subjects_tab_becomes_active(app):
     app.tab("subjects").click()
     expect(app.tab("subjects")).to_have_class(ACTIVE, timeout=2000)
+
+
+@pytest.mark.known_defect
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="SPJ-10: reload opens home")
+def test_reload_keeps_the_current_screen(app):
+    app.tab("profile").click()
+    expect(app.screen("profile")).to_be_visible()
+    app.page.reload()
+    expect(app.page.locator("#splash")).to_have_class("hide")
+    expect(app.screen("profile")).to_be_visible(timeout=3000)

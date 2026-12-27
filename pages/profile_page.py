@@ -14,6 +14,8 @@ class ProfilePage(BasePage):
         self.edit_dialog = page.locator("#profile-edit-modal")
         self.name_input = page.locator("#pe-name")
         self.phone_input = page.locator("#pe-phone")
+        self.ssc_year_input = page.locator("#pe-ssc-year")
+        self.photo_input = page.locator("#avatar-file-input")
         self.save_button = page.locator("#pe-save-btn")
         self.edit_error = page.locator("#pe-error")
 

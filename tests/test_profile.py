@@ -58,6 +58,23 @@ def test_exam_reminder_needs_name_and_date(profile, app, backend, name, date):
     assert backend.writes(PROFILE) == []
 
 
+@pytest.mark.regression
+def test_photo_is_uploaded(profile, app, backend):
+    photo = {"name": "photo.png", "mimeType": "image/png", "buffer": b"small file"}
+    profile.photo_input.set_input_files(photo)
+    expect(app.toast.last).to_contain_text("✅")
+    assert backend.writes(PROFILE) == [{"file_upload": True}]
+
+
+@pytest.mark.regression
+def test_photo_over_5_mb_is_not_sent(profile, app, backend):
+    size = 5 * 1024 * 1024 + 1
+    photo = {"name": "big.png", "mimeType": "image/png", "buffer": b"0" * size}
+    profile.photo_input.set_input_files(photo)
+    expect(app.toast.last).to_be_visible()
+    assert backend.writes(PROFILE) == []
+
+
 @pytest.mark.known_defect
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="SPJ-07: phone is not checked")
 def test_profile_rejects_invalid_phone(profile, app, backend):
@@ -75,3 +92,13 @@ def test_exam_reminder_rejects_past_date(profile, app, backend):
     profile.set_exam("BCS", "2020-01-01")
     expect(app.toast.last).to_be_visible()
     assert backend.writes(PROFILE) == [], "a past date was sent to the server"
+
+
+@pytest.mark.known_defect
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="SPJ-12: year is not checked")
+def test_profile_rejects_impossible_year(profile, app, backend):
+    profile.edit_button.click()
+    profile.ssc_year_input.fill("3050")
+    profile.save_button.click()
+    expect(profile.edit_error.or_(app.toast).first).to_be_visible()
+    assert backend.writes(PROFILE) == [], "the field allows 1990 to 2030, but 3050 was sent"

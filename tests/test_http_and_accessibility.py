@@ -46,3 +46,12 @@ def test_login_fields_have_linked_labels(auth):
 def test_page_can_be_zoomed(auth):
     content = auth.page.locator("meta[name='viewport']").get_attribute("content")
     assert "maximum-scale=1" not in content
+
+
+@pytest.mark.api
+@pytest.mark.known_defect
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="SPJ-11: placeholder Nagad number")
+def test_payment_numbers_are_real(api):
+    settings = api.get("/api/settings/").json()
+    placeholders = [key for key in ("bkash_number", "nagad_number") if "X" in settings[key].upper()]
+    assert placeholders == []

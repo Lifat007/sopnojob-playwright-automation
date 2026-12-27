@@ -55,6 +55,12 @@ def backend(page):
     for question in questions:
         answer = {"correct_option": "A", "explanation": "Because A is right"}
         fake.on("GET", f"questions/{question['id']}/answer/", answer)
+    fake.on("GET", "chapters/11/videos/", data.page_of([data.VIDEO]))
+    fake.on("GET", "exam-categories/", data.page_of([data.EXAM_CATEGORY]))
+    fake.on("GET", "exam-categories/5/batches/", data.page_of([data.EXAM_BATCH]))
+    fake.on("GET", "exam-batches/6/subjects/", data.page_of([data.EXAM_SUBJECT]))
+    exam_questions = data.page_of([data.practice_question(1), data.practice_question(2)])
+    fake.on("GET", "exam-batch-subjects/7/questions/", exam_questions)
     fake.on("GET", "notifications/", data.page_of(data.NOTIFICATIONS))
     for item in data.NOTIFICATIONS:
         fake.on("POST", f"notifications/{item['id']}/read/", {})
