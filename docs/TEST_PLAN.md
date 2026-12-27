@@ -31,7 +31,7 @@ Public pages and forms, and the main flows of a logged-in user.
 
 ## Manual check with a real account
 
-Done on 27 December 2026 with a dedicated test account. Changed profile data was restored afterwards.
+Done on 27 and 28 December 2026 with a dedicated test account. Changed profile data was restored afterwards.
 
 | Area | Result |
 |---|---|
@@ -40,4 +40,6 @@ Done on 27 December 2026 with a dedicated test account. Changed profile data was
 | Model test, five questions, two skipped | Score, review and totals correct, second submit rejected |
 | Photo upload | PNG accepted, text file and fake PNG rejected, over 5 MB blocked |
 | Video | Plays |
+| Logout | Session ends, private API answers 401 |
+| Password reset | OTP email arrived at once, login with the new password works |
 | Profile validation | See SPJ-07, SPJ-08 and SPJ-12 |
