@@ -4,7 +4,7 @@
 
 UI and HTTP tests for [sopnojob.com](https://sopnojob.com/), written in **Python** with **Playwright** and **pytest**.
 
-40 test cases, 4 of which document an open defect. See the [test plan](docs/TEST_PLAN.md) and the [bug report](docs/BUG_REPORT.md).
+83 test cases, 9 of which document an open defect. See the [test plan](docs/TEST_PLAN.md) and the [bug report](docs/BUG_REPORT.md).
 
 ## What is tested
 
@@ -12,12 +12,17 @@ UI and HTTP tests for [sopnojob.com](https://sopnojob.com/), written in **Python
 - Registration rules for email, phone and password
 - Two-step password reset
 - Anonymous access to the private API, and security headers
+- Logged-in user: home, menus, notifications, free and premium access, logout
+- MCQ practice: grading, paging, resuming
+- Model test: settings, submit, time limit, result
+- Profile, exam reminder and search
 - Accessibility: form labels and zoom
 
 ## Design
 
 - **Page Object Model:** locators and actions live in `pages/`, assertions live in `tests/`.
-- **Safe on production:** `utils/safety.py` blocks real submissions, so no test creates an account or an OTP message.
+- **Safe on production:** `utils/safety.py` blocks every API call that would change real data.
+- **Fake backend:** `utils/fake_backend.py` answers the API for logged-in tests, so they need no account and give the same result every time.
 - **API mocking:** form tests mock the server response, then check both the message shown and the request the page sent.
 - **Data-driven:** boundary values and invalid inputs use `pytest.mark.parametrize`.
 - **Defects as strict `xfail`:** a known defect does not break the build, but the test fails as soon as the defect is fixed, as a reminder to update it.
@@ -26,7 +31,7 @@ UI and HTTP tests for [sopnojob.com](https://sopnojob.com/), written in **Python
 ```
 pages/         page objects
 tests/         tests
-utils/         configuration, write guard and API mock
+utils/         configuration, write guard, API mock and fake backend
 test_data/     test data
 docs/          test plan and bug report
 conftest.py    shared fixtures and report setup
@@ -51,6 +56,12 @@ pytest -m smoke                 # critical checks only
 pytest -m known_defect          # open defects only
 pytest --headed --slowmo 500    # watch the browser
 pytest --browser firefox        # after: playwright install firefox
+```
+
+Two extra read-only tests use a real test account. They run only when `SOPNOJOB_USER` and `SOPNOJOB_PASSWORD` are set:
+
+```bash
+pytest -m live --tracing=off --screenshot=off
 ```
 
 The HTML report is saved in `reports/`. Open a failure trace with `playwright show-trace test-results/<test>/trace.zip`.
